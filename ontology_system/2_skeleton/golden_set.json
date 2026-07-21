@@ -1,0 +1,16 @@
+{
+  "_comment_1": "골든셋: 표면형 → 기대결과. 'F느낌'이 아닌 '숫자'로 판정하기 위한 정답지.",
+  "_comment_2": "★중요★ surface는 aliases에 아직 없는 '새 변형'이어야 recall(검색력)을 측정한다. 이미 별칭인 단어를 넣으면 정확매칭으로 100%가 나와 의미 없음.",
+  "_comment_3": "expected_canonical = 기대하는 기존 노드의 대표이름 (id는 시드 순서로 바뀌므로 canonical로 지정). 신규여야 하는 경우는 expected:'NEW'.",
+  "_comment_4": "목표 20~30건. 아래는 샘플 4건 + TODO. 사내 실제 변형명/약어/동의어로 채울 것. 임베딩이 약한 케이스(짧은 약어, 글자는 다른데 의미 같은 동의어)를 일부러 넣어야 진짜 검증됨.",
+
+  "cases": [
+    { "surface": "노칭 press기", "category": "Unit",     "expected_canonical": "노칭 프레스", "note": "영문혼용 변형" },
+    { "surface": "적층정렬",     "category": "Property", "expected_canonical": "적층 정렬도", "note": "축약 변형" },
+    { "surface": "면저항",       "category": "Property", "expected": "NEW",                  "note": "기존에 없음 → 신규여야" },
+    { "surface": "TODO_사내변형명", "category": "Unit",   "expected_canonical": "TODO_기존노드명", "note": "TODO: 20~30건 채우기" }
+  ],
+
+  "_comment_5": "plateau(신규 엔티티율 수렴) 예시 — 실제로는 문서 인입 시 doc별 신규 수를 누적해 측정.",
+  "doc_new_counts_example": [5, 3, 1, 0, 0]
+}
